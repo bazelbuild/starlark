@@ -1482,9 +1482,6 @@ if ...:
     print("hello")
 ```
 
-The ellipsis serves as a placeholder expression, similarly to how
-[`pass`](#pass-statements) serves as a placeholder statement.
-
 
 ## Name binding and variables
 
@@ -1963,6 +1960,9 @@ Operand = int | float | string | bytes | '...'
 Evaluation of a literal yields the value of that literal. See
 [Lexical elements](#lexical-elements) and [Data types](#data-types) for
 details.
+
+The ellipsis literal `...` serves as a placeholder expression, similarly to how
+[`pass`](#pass-statements) serves as a placeholder statement.
 
 ### Parenthesized expressions
 
