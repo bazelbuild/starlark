@@ -1472,7 +1472,7 @@ Except where noted, built-in functions accept only positional arguments.
 ### Ellipsis
 
 The `...` literal value is known as the *ellipsis*. It's a singleton, equal
-to itself, and not equal to any other value. Its [type](#type) is
+to itself, and not equal to any other value. Its [`type()`](#type) name is
 `"EllipsisType"`. [`str()`](#str) and [`repr()`](#repr) format it as `"..."`
 (without quotation). In Boolean context, the ellipsis is true:
 
