@@ -72,6 +72,7 @@ interact with the environment.
     * [Sets](#sets)
     * [Functions](#functions)
     * [Built-in functions](#built-in-functions)
+    * [Ellipsis](#ellipsis)
   * [Name binding and variables](#name-binding-and-variables)
   * [Value concepts](#value-concepts)
     * [Identity and mutation](#identity-and-mutation)
@@ -302,7 +303,7 @@ x       index   starts_with     arg0
 ```
 
 *Literals*: literals are tokens that denote specific values.  Starlark
-has integer, floating-point, string, and bytes literals.
+has integer, floating-point, string, bytes, and ellipsis literals.
 
 ```text
 0                               # int
@@ -321,6 +322,8 @@ r'hello'     r"hello"           # raw string literal
 b"hello"     b'hello'           # bytes
 b'''hello''' b"""hello"""       # triple-quoted bytes
 rb'hello'    br"hello"          # raw bytes literal
+
+...                             # ellipsis
 ```
 
 Integer and floating-point literal tokens are defined by the following grammar:
@@ -550,6 +553,7 @@ tuple                        # an unmodifiable sequence of values
 dict                         # an associative mapping from keys to values
 set                          # a collection of unique values
 function                     # a function
+EllipsisType                 # the type of ...
 ```
 
 Some functions, such as the `range` function, return instances of
@@ -1463,6 +1467,25 @@ The host application may predeclare additional built-in functions
 in the environment of a specific module.
 
 Except where noted, built-in functions accept only positional arguments.
+
+
+### Ellipsis
+
+The `...` literal value is known as the *ellipsis*. It's a singleton, equal
+to itself, and not equal to any other value. Its [type](#type) is
+`"EllipsisType"`. [`str()`](#str) and [`repr()`](#repr) format it as `"..."`
+(without quotation). In Boolean context, the ellipsis is true:
+
+```
+# prints hello
+if ...:
+    print("hello")
+```
+
+The ellipsis serves as a placeholder expression, similarly to how
+[`pass`](#pass-statements) serves as a placeholder statement. Indeed, when used
+as statements, `...` and `pass` are equivalent.
+
 
 ## Name binding and variables
 
@@ -4776,6 +4799,7 @@ Operand = identifier
         | ListExpr | ListComp
         | DictExpr | DictComp
         | '(' [Expressions [',']] ')'
+        | '...'
         .
 
 DotSuffix   = '.' identifier .
